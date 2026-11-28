@@ -5,6 +5,10 @@ return {
     event = { 'BufReadPre', 'BufNewFile' },
     config = function()
       local lint = require 'lint'
+
+      -- selene finds selene.toml and neovim.yml from the folder it runs in. Run it from the nvim config
+      -- folder so those settings apply no matter where nvim was started or how the file was opened.
+      lint.linters.selene.cwd = vim.fn.stdpath 'config'
       -- zsh: ShellCheck does not support zsh, so use zsh's own syntax check (`zsh -n`, same as `zlint`)
       lint.linters.zsh_n = {
         name = 'zsh_n',

@@ -36,7 +36,7 @@ require('lazy').setup({
 
   require 'kickstart/plugins/cmp',
 
-  require 'kickstart/plugins/tokyonight',
+  require 'themes',
 
   require 'kickstart/plugins/todo-comments',
 

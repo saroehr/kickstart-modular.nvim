@@ -3,16 +3,7 @@
 --
 -- See the kickstart.nvim README for more information
 --
--- This file holds the colorscheme only. Every other custom plugin has its own file in this
--- directory (lazygit.lua, trouble.lua, ...); lazy.nvim loads them all via `{ import = 'custom.plugins' }`.
-return {
-  { -- Nord colorscheme (needs true color, so `termguicolors` must be on)
-    'gbprod/nord.nvim',
-    lazy = false,
-    priority = 1000, -- Load before other plugins
-    config = function()
-      require('nord').setup {}
-      vim.cmd.colorscheme 'nord'
-    end,
-  },
-}
+-- Each custom plugin has its own file in this directory (lazygit.lua, trouble.lua, ...);
+-- lazy.nvim loads them all via `{ import = 'custom.plugins' }` in lua/lazy-plugins.lua.
+-- Colorschemes live in lua/themes.lua.
+return {}

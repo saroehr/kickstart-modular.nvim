@@ -21,6 +21,9 @@ return {
 
     -- Add your own debuggers here
     'mfussenegger/nvim-dap-python',
+
+    -- Shows variable values at the end of each line while stopped in the debugger
+    'theHamsta/nvim-dap-virtual-text',
   },
   keys = {
     -- Basic debugging keymaps, feel free to change to your liking!
@@ -95,6 +98,9 @@ return {
   config = function()
     local dap = require 'dap'
     local dapui = require 'dapui'
+
+    -- Show values at the end of the line (`total = add(2, 2)  total = 4`), not inline after the name
+    require('nvim-dap-virtual-text').setup { virt_text_pos = 'eol' }
 
     -- Dap UI setup
     -- For more information, see |:help nvim-dap-ui|

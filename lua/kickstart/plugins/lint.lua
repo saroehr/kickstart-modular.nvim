@@ -81,8 +81,29 @@ return {
           -- Only run the linter in buffers that you can modify in order to
           -- avoid superfluous noise, notably within the handy LSP pop-ups that
           -- describe the hovered symbol using Markdown.
-          if vim.opt_local.modifiable:get() then
-            lint.try_lint()
+          if not vim.opt_local.modifiable:get() then
+            return
+          end
+          -- Only run linters whose program is installed. Right after a fresh setup, Mason may still
+          -- be installing them, and nvim-lint would otherwise show "Error running <linter>".
+          local names = {}
+          for _, ft in ipairs(vim.split(vim.bo.filetype, '.', { plain = true })) do
+            for _, name in ipairs(lint.linters_by_ft[ft] or {}) do
+              local linter = lint.linters[name]
+              if type(linter) == 'function' then
+                linter = linter()
+              end
+              local cmd = linter and linter.cmd
+              if type(cmd) == 'function' then
+                cmd = cmd()
+              end
+              if cmd and vim.fn.executable(cmd) == 1 then
+                table.insert(names, name)
+              end
+            end
+          end
+          if #names > 0 then
+            lint.try_lint(names)
           end
         end,
       })

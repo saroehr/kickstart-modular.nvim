@@ -1,6 +1,8 @@
 return {
   { -- Collection of various small independent plugins/modules
     'echasnovski/mini.nvim',
+    -- Provides the Treesitter queries behind the af / if / ac / ic text objects below
+    dependencies = { 'nvim-treesitter/nvim-treesitter-textobjects' },
     config = function()
       -- Better Around/Inside textobjects
       --
@@ -8,7 +10,30 @@ return {
       --  - va)  - [V]isually select [A]round [)]paren
       --  - yinq - [Y]ank [I]nside [N]ext [Q]uote
       --  - ci'  - [C]hange [I]nside [']quote
-      require('mini.ai').setup { n_lines = 500 }
+      --  - daf  - [D]elete [A]round [F]unction (the whole definition, from Treesitter)
+      --  - vic  - [V]isually select [I]nside [C]lass
+      --  - vanf - select the [N]ext function; `l` instead of `n` for the [L]ast (previous) one
+      --  - cia  - [C]hange [I]nside [A]rgument (built into mini.ai)
+      --  - daF  - [D]elete [A]round a [F]unction call, e.g. `print(x)` (mini.ai's own `f`)
+      local ai = require 'mini.ai'
+      -- Functions and classes select whole lines (like `dd`), so `daf` leaves no blank, indented line behind
+      local function linewise(spec)
+        return function(ai_type, id, opts)
+          local regions = spec(ai_type, id, opts)
+          for _, region in ipairs(type(regions) == 'table' and regions or {}) do
+            region.vis_mode = 'V'
+          end
+          return regions
+        end
+      end
+      ai.setup {
+        n_lines = 500,
+        custom_textobjects = {
+          f = linewise(ai.gen_spec.treesitter { a = '@function.outer', i = '@function.inner' }),
+          c = linewise(ai.gen_spec.treesitter { a = '@class.outer', i = '@class.inner' }),
+          F = ai.gen_spec.function_call(),
+        },
+      }
 
       -- Add/delete/replace surroundings (brackets, quotes, etc.)
       --

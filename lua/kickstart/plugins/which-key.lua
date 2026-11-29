@@ -65,6 +65,7 @@ return {
         { '<leader>d', group = '[D]ebug' },
         { '<leader>n', group = '[N]ew (docstrings)' },
         { '<leader>r', group = '[R]EPL', mode = { 'n', 'v' } },
+        { '<leader>c', group = '[C]laude Code', mode = { 'n', 'v' } },
         { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } },
       },
     },

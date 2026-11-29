@@ -237,7 +237,25 @@ return {
             },
           },
         },
-        ruff = {},
+        ruff = {
+          init_options = {
+            settings = {
+              -- A project's pyproject.toml / ruff.toml wins; these are the defaults everywhere else.
+              configurationPreference = 'filesystemFirst',
+              configuration = {
+                lint = {
+                  -- Ruff 0.17's defaults already include most pyupgrade and bugbear rules; this turns on
+                  -- the full families plus two that are off by default:
+                  --   UP = pyupgrade (modern syntax)   B = bugbear (likely bugs)
+                  --   I  = isort (import order)        D = pydocstyle (docstring style)
+                  ['extend-select'] = { 'UP', 'B', 'I', 'D' },
+                  ignore = { 'D1' }, -- D1xx = "missing docstring"; check the style of docstrings you write, don't demand one everywhere
+                  pydocstyle = { convention = 'google' },
+                },
+              },
+            },
+          },
+        },
 
         lua_ls = {
           -- cmd = { ... },

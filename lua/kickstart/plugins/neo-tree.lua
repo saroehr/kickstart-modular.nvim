@@ -13,20 +13,19 @@ return {
   keys = {
     { '\\', ':Neotree reveal<CR>', desc = 'NeoTree reveal', silent = true },
   },
-  -- A function, so the width is calculated when the plugin loads (first use), not at startup
-  opts = function()
-    return {
+  opts = {
+    window = {
+      position = 'left',
+      -- 30% of the terminal width. Neo-tree resolves the percentage each time the
+      -- explorer opens, so it follows terminal resizes and different displays.
+      width = '30%',
+    },
+    filesystem = {
       window = {
-        -- 30% of the terminal width
-        width = math.floor(vim.o.columns * 0.30),
-      },
-      filesystem = {
-        window = {
-          mappings = {
-            ['\\'] = 'close_window',
-          },
+        mappings = {
+          ['\\'] = 'close_window',
         },
       },
-    }
-  end,
+    },
+  },
 }

@@ -91,7 +91,8 @@ vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
 -- Set to true if you have a Nerd Font installed and selected in the terminal
-vim.g.have_nerd_font = false
+--  Uses Hack Nerd Font (Brewfile: font-hack-nerd-font), selected in Terminal > Settings > Profiles > Text
+vim.g.have_nerd_font = true
 
 -- [[ Setting options ]]
 require 'options'

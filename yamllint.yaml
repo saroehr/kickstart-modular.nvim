@@ -1,0 +1,11 @@
+# Default yamllint rules for Neovim (lint.lua points YAMLLINT_CONFIG_FILE here).
+# A project's own .yamllint / .yamllint.yaml / .yamllint.yml takes priority.
+extends: default
+
+rules:
+  line-length: disable # long URLs and strings are normal in YAML
+  document-start: disable # don't require a leading ---
+  comments:
+    min-spaces-from-content: 1 # yamlfmt and most editors use one space before an inline #
+  truthy:
+    check-keys: false # allow `on:` as a key (GitHub Actions)

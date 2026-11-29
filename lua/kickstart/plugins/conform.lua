@@ -33,10 +33,16 @@ return {
         shfmt = { prepend_args = { '-i', '2' } }, -- 2-space indent
         -- zsh needs the zsh dialect flag
         shfmt_zsh = { command = 'shfmt', args = { '-ln', 'zsh', '-i', '2' }, stdin = true },
+        -- yamlfmt deletes blank lines by default; keep single blank lines between sections.
+        -- A project's .yamlfmt still applies for everything else.
+        yamlfmt = { prepend_args = { '-formatter', 'retain_line_breaks_single=true' } },
       },
       formatters_by_ft = {
         lua = { 'stylua' },
         python = { 'ruff_organize_imports', 'ruff_format' }, -- sort imports, then Black-style format
+        yaml = { 'yamlfmt' },
+        json = { 'jq' }, -- jq from Homebrew; strict JSON only (a 'jsonc' file such as tsconfig.json is left alone)
+        -- xml and toml format through their language servers (lemminx, taplo) via lsp_format = 'fallback'
         sh = { 'shfmt' },
         bash = { 'shfmt' },
         zsh = { 'shfmt_zsh' },

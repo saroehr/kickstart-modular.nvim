@@ -69,4 +69,19 @@ vim.opt.confirm = true
 -- True color is required by Nord. For the terminal's own 16 colors instead, set this to false.
 vim.opt.termguicolors = true
 
+-- Data files default to 2-space indentation, so formatters (jq, lemminx, yamlfmt, taplo) indent
+-- with 2 spaces instead of 8-wide tabs. vim-sleuth still adapts to a file that already uses
+-- something else.
+vim.api.nvim_create_autocmd('FileType', {
+  desc = 'Use 2-space indentation for data files',
+  group = vim.api.nvim_create_augroup('kickstart-data-indent', { clear = true }),
+  pattern = { 'json', 'jsonc', 'yaml', 'xml', 'xsd', 'toml' },
+  callback = function()
+    vim.bo.expandtab = true
+    vim.bo.shiftwidth = 2
+    vim.bo.tabstop = 2
+    vim.bo.softtabstop = 2
+  end,
+})
+
 -- vim: ts=2 sts=2 sw=2 et

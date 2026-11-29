@@ -24,10 +24,18 @@ return {
         }),
       }
 
+      -- yamllint: a project's .yamllint file wins; otherwise use the lenient defaults in
+      -- yamllint.yaml at the root of this config (unless YAMLLINT_CONFIG_FILE is already set).
+      if not vim.env.YAMLLINT_CONFIG_FILE then
+        vim.env.YAMLLINT_CONFIG_FILE = vim.fn.stdpath 'config' .. '/yamllint.yaml'
+      end
+
       lint.linters_by_ft = {
         -- markdown = { 'markdownlint' }, -- Disabled: the markdownlint tool is not installed
         lua = { 'selene' }, -- config: selene.toml + neovim.yml in the config root
         sh = { 'shellcheck' },
+        yaml = { 'yamllint' },
+        json = { 'jq' }, -- syntax errors in strict JSON
         bash = { 'shellcheck' },
         zsh = { 'zsh_n' },
       }

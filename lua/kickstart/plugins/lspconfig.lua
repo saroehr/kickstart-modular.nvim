@@ -237,6 +237,13 @@ return {
             },
           },
         },
+        lemminx = { -- XML: validation against XSD/DTD, completion, formatting (native binary, no Java needed)
+          settings = {
+            xml = {
+              validation = { noGrammar = 'ignore' }, -- don't flag every XML file that has no XSD/DTD
+            },
+          },
+        },
         taplo = {}, -- TOML: pyproject.toml, stylua.toml, selene.toml (completion, validation, formatting)
 
         ruff = {
@@ -295,6 +302,8 @@ return {
         'shellcheck', -- Used to lint sh and bash scripts (not zsh)
         'selene', -- Used to lint Lua code (see selene.toml / neovim.yml)
         'debugpy', -- Python debugger, used by nvim-dap-python (see debug.lua)
+        'yamlfmt', -- Used to format YAML (native Go binary)
+        'yamllint', -- Used to lint YAML (see yamllint.yaml)
       })
       require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 

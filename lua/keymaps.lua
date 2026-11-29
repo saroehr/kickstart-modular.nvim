@@ -31,6 +31,16 @@ vim.keymap.set('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to the right win
 vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
 vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
 
+-- Undo tree: Neovim 0.12+ ships one as an opt-in built-in plugin (`:help undotree`).
+--  Space u opens it (and closes it again); moving the cursor in it moves through your undo history.
+--  Works across restarts because `undofile` is on in options.lua.
+if vim.fn.has 'nvim-0.12' == 1 then
+  vim.keymap.set('n', '<leader>u', function()
+    vim.cmd.packadd 'nvim.undotree'
+    require('undotree').open()
+  end, { desc = '[U]ndo tree' })
+end
+
 -- NOTE: Some terminals have colliding keymaps or are not able to send distinct keycodes
 -- vim.keymap.set("n", "<C-S-h>", "<C-w>H", { desc = "Move window to the left" })
 -- vim.keymap.set("n", "<C-S-l>", "<C-w>L", { desc = "Move window to the right" })

@@ -223,6 +223,22 @@ return {
         -- ts_ls = {},
         --
 
+        -- Python: basedpyright for types/completion/navigation, ruff for linting and quick fixes.
+        -- Formatting and import sorting run through conform.nvim (ruff CLI) on save.
+        basedpyright = {
+          settings = {
+            basedpyright = {
+              disableOrganizeImports = true, -- ruff sorts imports
+              analysis = {
+                -- 'standard' matches pyright; basedpyright's own default ('recommended') is much stricter.
+                -- A project's pyproject.toml / pyrightconfig.json can still override this.
+                typeCheckingMode = 'standard',
+              },
+            },
+          },
+        },
+        ruff = {},
+
         lua_ls = {
           -- cmd = { ... },
           -- filetypes = { ... },
@@ -261,20 +277,31 @@ return {
       })
       require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
+      -- mason-lspconfig v2 removed `handlers`, so per-server settings are applied with
+      -- Neovim's own vim.lsp.config (Neovim 0.11+) and each server is enabled explicitly.
+      -- Before this, the settings above (and the nvim-cmp capabilities) were silently ignored.
       require('mason-lspconfig').setup {
         ensure_installed = {}, -- explicitly set to an empty table (Kickstart populates installs via mason-tool-installer)
-        automatic_installation = false,
-        handlers = {
-          function(server_name)
-            local server = servers[server_name] or {}
-            -- This handles overriding only values explicitly passed
-            -- by the server configuration above. Useful when disabling
-            -- certain features of an LSP (for example, turning off formatting for ts_ls)
-            server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
-            require('lspconfig')[server_name].setup(server)
-          end,
-        },
+        automatic_enable = false, -- only the servers listed above are started, by the loop below
       }
+
+      for server_name, server in pairs(servers) do
+        server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
+        vim.lsp.config(server_name, server)
+        vim.lsp.enable(server_name)
+      end
+
+      -- basedpyright and ruff both attach to Python buffers; let basedpyright own hover (K),
+      -- since ruff's hover only documents lint rules.
+      vim.api.nvim_create_autocmd('LspAttach', {
+        group = vim.api.nvim_create_augroup('kickstart-lsp-ruff', { clear = true }),
+        callback = function(args)
+          local client = vim.lsp.get_client_by_id(args.data.client_id)
+          if client and client.name == 'ruff' then
+            client.server_capabilities.hoverProvider = false
+          end
+        end,
+      })
     end,
   },
 }

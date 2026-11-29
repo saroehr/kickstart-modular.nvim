@@ -9,7 +9,7 @@ return {
       ts.setup {}
 
       -- Parsers to install up front (runs asynchronously, skips ones already installed)
-      ts.install { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' }
+      ts.install { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'python', 'query', 'vim', 'vimdoc' }
 
       -- Replaces the old `highlight`, `indent`, and `auto_install` options:
       -- on each filetype, install its parser if missing, then turn on highlighting and indent.

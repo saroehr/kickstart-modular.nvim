@@ -237,6 +237,8 @@ return {
             },
           },
         },
+        taplo = {}, -- TOML: pyproject.toml, stylua.toml, selene.toml (completion, validation, formatting)
+
         ruff = {
           init_options = {
             settings = {
@@ -292,6 +294,7 @@ return {
         'shfmt', -- Used to format shell scripts (sh, bash, zsh)
         'shellcheck', -- Used to lint sh and bash scripts (not zsh)
         'selene', -- Used to lint Lua code (see selene.toml / neovim.yml)
+        'debugpy', -- Python debugger, used by nvim-dap-python (see debug.lua)
       })
       require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
